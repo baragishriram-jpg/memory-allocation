@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buddy Memory Allocation Simulator</title>
+<meta name="claude:search" content="An operating systems teaching simulator for the buddy memory allocation algorithm. Allocate and free processes and step through block splitting and merging on a binary tree and memory map. Dark navy interface with lessons and statistics.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><h1>Buddy Memory Allocation</h1></header>
+<nav aria-label="Sections"><a href="#setup">Processes</a><a href="#simulator">Simulator</a><a href="#theory">Theory</a></nav>
+<main>
+<section id="setup">
+<h2>Processes and memory</h2><p>These example processes are loaded by default. Add your own or delete any of them, then initialize memory to run the simulation.</p>
+<div class="row"><label>Total memory (KB)<select id="total"><option>64</option><option>128</option><option>256</option><option>512</option><option selected>1024</option><option>2048</option><option>4096</option></select></label>
+<label>Minimum block (KB)<select id="min"><option>1</option><option>2</option><option>4</option><option>8</option><option selected>16</option><option>32</option><option>64</option></select></label></div>
+<h3>Process list</h3>
+<div class="row"><label>Process ID<input id="qpid" maxlength="8"></label><label>Memory (KB)<input id="qreq" type="number" min="1"></label><button id="qadd">Add process</button></div>
+<ul id="queue"></ul><p class="error" id="qerror" role="alert"></p>
+<div class="row"><button id="apply" class="primary">Initialize and open simulator</button><button id="example">Restore example processes</button></div>
+</section>
+
+<section id="simulator">
+<h2>Simulator</h2>
+<div class="row"><button id="start" class="primary">Start</button><button id="prev">Previous</button><button id="next">Next</button><button id="auto">Autoplay</button><button id="pause">Pause</button><button id="reset">Reset</button>
+<label>Speed<select id="speed"><option value="2000">Slow</option><option value="1100" selected>Normal</option><option value="450">Fast</option></select></label></div>
+<b id="step"></b><p id="message" aria-live="polite"></p>
+<h3>Memory map</h3><div class="map" id="map"></div>
+<h3>Buddy tree</h3><div class="scroll" id="tree"></div>
+<div class="card"><h3>Processes (latest state)</h3>
+<div class="row"><label>Process ID<input id="pid" maxlength="8"></label><label>Memory (KB)<input id="req" type="number" min="1"></label><button id="allocate" class="primary">Allocate</button></div>
+<p class="error" id="error" role="alert"></p>
+<div class="scroll"><table><thead><tr><th>Process</th><th>Requested</th><th>Block</th><th>Address</th><th>Wasted</th><th>Action</th></tr></thead><tbody id="procs"></tbody></table></div></div>
+<h3>Statistics</h3><p>Figures match the step currently shown in the simulator.</p>
+<div class="grid" id="stats"></div>
+<h3>Utilization over all steps</h3><svg id="chart" viewBox="-5 0 610 110" preserveAspectRatio="none" role="img" aria-label="Utilization over time"></svg>
+<h3>Step history</h3><ol id="log"></ol>
+</section>
+
+<section id="theory">
+<h2>Theory: How each block is allocated</h2>
+<h3>Step-by-step lessons</h3>
+<div class="card"><h3 id="ltitle"></h3><p id="ltext"></p><div class="map" id="lmap"></div>
+<div class="row"><button id="lprev">Previous lesson</button><button id="lnext">Next lesson</button><a href="#simulator">Open the simulator</a></div></div>
+
+<h3>Your processes, worked out</h3>
+<p>For each process in section 1: round the request up to a power of two, then halve the block until it fits.</p>
+<div class="scroll"><table><thead><tr><th>Process</th><th>Request</th><th>Block (power of two)</th><th>Splits from the full block</th><th>Wasted</th></tr></thead><tbody id="theorytable"></tbody></table></div>
+<div class="card"><h3>Allocation</h3><p>Round the request up to a power of two (at least the minimum block). Take the smallest free block that fits, choosing the lowest address on a tie. Halve it until it is the right size.</p></div>
+<div class="card"><h3>Deallocation</h3><p>Mark the block free. Compute its buddy with <code>address XOR size</code>. If the buddy is free and unsplit, merge the two and repeat one level up. XOR works because blocks are aligned to their size, so buddies differ in exactly one address bit.</p></div>
+<div class="card"><h3>Trade-offs</h3><p>Finding and merging buddies is fast. The cost is internal fragmentation from rounding up, and external fragmentation when free blocks are not buddies. The Linux page allocator is based on this method.</p></div>
+<div class="card"><h3>Worked example</h3><p>In 1024 KB, a 100 KB request needs 128 KB: 1024 → 512 → 256 → 128. The process gets address 0 and wastes 28 KB.</p></div>
+</section>
+</main>
+<script src="js/buddy.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

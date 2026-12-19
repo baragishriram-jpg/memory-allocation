@@ -1,0 +1,308 @@
+:root {
+    color-scheme: dark;
+    --bg: #081226;
+    --card: #101f3d;
+    --line: #294270;
+    --text: #e7f0ff;
+    --cyan: #35d6ed;
+    --blue: #2f6fed;
+    --bad: #ff8a8a;
+    --warn: #ffcd6b;
+    box-sizing: border-box;
+    padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0)
+}
+
+* {
+    box-sizing: inherit
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 'IBM Plex Sans', system-ui, sans-serif
+}
+
+h1,
+h2,
+h3,
+strong {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    line-height: 1.2
+}
+
+h1 {
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    margin: .5em 0
+}
+
+nav,
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 12px 18px
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px
+}
+
+a {
+    color: var(--cyan)
+}
+
+nav a {
+    text-decoration: none;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent
+}
+
+nav a[aria-current] {
+    border-color: var(--cyan)
+}
+
+button,
+input,
+select,
+.cta {
+    font: inherit;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 13px
+}
+
+button,
+.cta {
+    cursor: pointer;
+    transition: .2s
+}
+
+button:hover:enabled {
+    border-color: var(--cyan)
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: default
+}
+
+.primary,
+.cta {
+    background: var(--blue);
+    display: inline-block;
+    text-decoration: none
+}
+
+:focus-visible {
+    outline: 3px solid var(--cyan)
+}
+
+input {
+    width: 130px
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: end;
+    margin: 12px 0
+}
+
+label {
+    display: grid;
+    font-size: .85rem
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 14px 0
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px
+}
+
+.grid .card {
+    margin: 0
+}
+
+.grid strong {
+    display: block;
+    font-size: 1.7rem;
+    color: var(--cyan)
+}
+
+.map {
+    display: flex;
+    gap: 2px;
+    min-height: 78px
+}
+
+.block {
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    font-size: .8rem;
+    line-height: 1.3
+}
+
+.used {
+    background: var(--blue);
+    fill: var(--blue)
+}
+
+.free {
+    background: #0c2a40;
+    fill: #0c2a40
+}
+
+.scroll {
+    overflow-x: auto
+}
+
+svg {
+    display: block;
+    margin: auto
+}
+
+path,
+polyline {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 2
+}
+
+rect {
+    stroke: var(--line);
+    stroke-width: 2
+}
+
+.parent {
+    fill: var(--card)
+}
+
+svg text {
+    fill: var(--text);
+    font-size: 11px;
+    text-anchor: middle
+}
+
+.hit rect {
+    stroke: var(--cyan);
+    stroke-width: 4
+}
+
+.block.hit {
+    border: 3px solid var(--cyan)
+}
+
+.hit.split {
+    animation: split .5s
+}
+
+.hit.merge {
+    animation: merge .6s
+}
+
+@keyframes split {
+    from {
+        opacity: 0;
+        transform: translateY(-18px)
+    }
+}
+
+@keyframes merge {
+    from {
+        opacity: .2;
+        filter: brightness(3)
+    }
+}
+
+#message {
+    border-left: 4px solid var(--cyan);
+    padding: 8px 12px;
+    min-height: 4em
+}
+
+#message.fail {
+    border-color: var(--bad)
+}
+
+#message.keep {
+    border-color: var(--warn)
+}
+
+.error {
+    color: var(--bad);
+    min-height: 1.5em
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap
+}
+
+th,
+td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line)
+}
+
+#chart {
+    width: 100%;
+    height: 120px
+}
+
+polyline {
+    stroke: var(--cyan)
+}
+
+circle {
+    fill: var(--text)
+}
+
+#log {
+    max-height: 260px;
+    overflow: auto;
+    list-style: none;
+    padding: 0
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+        transition: none !important
+    }
+}
+
+.top {
+    max-width: 1100px;
+    margin: auto;
+    padding: 18px 18px 0
+}
+
+.top h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    background: linear-gradient(90deg, var(--cyan), var(--blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent
+}
